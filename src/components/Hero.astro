@@ -11,26 +11,33 @@ interface Props extends HeroSection {
 const { heading, body, cta, ...rest } = Astro.props;
 ---
 
-<Section {...rest} class="text-center">
-    {
-        heading && (
-            <h1 class="text-4xl font-black sm:text-6xl text-balance" data-sb-field-path=".heading">
-                {heading}
-            </h1>
-        )
-    }
-    {body && <div class:list={['mx-auto', heading && 'mt-6', 'max-w-prose markdown']} data-sb-field-path=".body" set:html={marked.parse(body)} />}
-    {
-        cta && cta.length > 0 && (
-            <div class:list={[(heading || body) && 'mt-8', 'flex flex-wrap items-center justify-center gap-4']} data-sb-field-path=".cta">
-                {cta.map((item, index) => (
-                    <Action
-                        action={item}
-                        class:list={[item._type === 'actionLink' && 'font-bold underline hover:no-underline']}
-                        data-sb-field-path={`.${index}`}
-                    />
-                ))}
-            </div>
-        )
-    }
+<Section {...rest} class="text-center hero-glass liquid-gradient relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        <div class="absolute top-10 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse animation-delay-2000"></div>
+        <div class="absolute bottom-10 left-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse animation-delay-4000"></div>
+    </div>
+    <div class="relative z-10">
+        {
+            heading && (
+                <h1 class="text-6xl font-black sm:text-8xl text-balance bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600" data-sb-field-path=".heading">
+                    {heading}
+                </h1>
+            )
+        }
+        {body && <div class:list={['mx-auto', heading && 'mt-6', 'max-w-prose markdown glass-light p-6 rounded-3xl']} data-sb-field-path=".body" set:html={marked.parse(body)} />}
+        {
+            cta && cta.length > 0 && (
+                <div class:list={[(heading || body) && 'mt-8', 'flex flex-wrap items-center justify-center gap-4']} data-sb-field-path=".cta">
+                    {cta.map((item, index) => (
+                        <Action
+                            action={item}
+                            class:list={[item._type === 'actionLink' && 'font-bold underline hover:no-underline']}
+                            data-sb-field-path={`.${index}`}
+                        />
+                    ))}
+                </div>
+            )
+        }
+    </div>
 </Section>
